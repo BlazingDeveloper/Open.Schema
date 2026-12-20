@@ -1,69 +1,33 @@
-# OpenSchema Quick Start Guide
+# Quick start
 
-## 🚀 Simple Test
+Run these from the project root, after `pip install -r requirements.txt`.
 
-### 1. Set API Key (PowerShell)
-```powershell
-$env:GEMINI_API_KEY="your-api-key"
+## Generate a dataset
+
+```bash
+python cli.py generate --schema-file examples/simple_test_schema.json --target-rows 100 --seed test --out output.csv
 ```
 
-### 2. Generate Data
-```powershell
-python -m cli generate `
-  --schema-file examples/simple_test_schema.json `
-  --target-rows 100 `
-  --use-llm-priors `
-  --llm-model gemini `
-  --seed test
+This writes 100 employees with an ID, department, salary and years of experience. Run it again with the same seed and you get the same file.
+
+## Learn from your own data
+
+Point it at a real CSV with the same columns, and linked columns stay linked:
+
+```bash
+python cli.py generate --schema-file schema.json --target-rows 100 --learn-relations --use-relational-generation --reference-csv data.csv --out output.csv
 ```
 
-## 📊 What You Get
+## Ask Gemini for realistic distributions
 
-- **Simple Employee Dataset**: 4 fields (ID, department, salary, experience)
-- **Realistic Distributions**: Proper category frequencies and numeric ranges
-- **LLM-Enhanced Priors** (optional): Better semantic understanding
-- **Always Works**: Falls back gracefully if LLM unavailable
+This step is optional and needs an API key. See [SETUP_LLM.md](SETUP_LLM.md).
 
-## ✅ Success Indicators
-
-```
-Generated 100 rows | seed=...
-Validation: OK | Realism: 1.00
-CSV: output.csv
+```bash
+python cli.py generate --schema-file examples/simple_test_schema.json --target-rows 100 --use-llm-priors --llm-model gemini --out output.csv
 ```
 
-## 📁 Schema Location
+If the model can't be reached, the data is generated from the schema alone.
 
-`examples/simple_test_schema.json` - Simple 4-field employee schema
+## Next
 
-## 🔧 Common Commands
-
-**Basic generation:**
-```powershell
-python -m cli generate --schema-file examples/simple_test_schema.json --target-rows 100
-```
-
-**With LLM priors:**
-```powershell
-python -m cli generate --schema-file examples/simple_test_schema.json --target-rows 100 --use-llm-priors --llm-model gemini
-```
-
-**With relational learning:**
-```powershell
-python -m cli generate --schema-file examples/simple_test_schema.json --target-rows 100 --learn-relations --use-relational-generation --reference-csv data.csv
-```
-
-## 💡 Tips
-
-1. **Start simple**: Use `simple_test_schema.json` first
-2. **LLM optional**: Works great without LLM too
-3. **Seed matters**: Same seed = same data (deterministic)
-4. **Check output**: Always verify `Validation: OK`
-
-## 🎯 Next Steps
-
-- Try with your own schema
-- Experiment with different objectives (`--objective realism|utility|privacy|balanced`)
-- Use relational learning with reference data
-- Combine features: `--use-llm-priors --learn-relations --use-relational-generation`
-
+Write a schema of your own, using the files in `examples/` as a starting point. For every option, run `python cli.py generate --help`.

@@ -3,12 +3,12 @@
 
 set -e
 
-echo "🚀 OpenSchema Quick Demo"
+echo "OpenSchema Quick Demo"
 echo "========================"
 
 # 1. Generate reference data
 echo ""
-echo "📊 Step 1: Generate reference dataset..."
+echo "Step 1: Generate reference dataset..."
 python -m cli generate \
   --schema-file examples/example_schema_samples.json \
   --target-rows 500 \
@@ -17,7 +17,7 @@ python -m cli generate \
 
 # 2. Generate initial synthetic
 echo ""
-echo "🔄 Step 2: Generate initial synthetic data..."
+echo "Step 2: Generate initial synthetic data..."
 python -m cli generate \
   --schema-file examples/example_schema_samples.json \
   --target-rows 1000 \
@@ -26,9 +26,9 @@ python -m cli generate \
   --reference-csv demo_ref.csv \
   --out demo_initial.csv
 
-# 3. Show adaptive tuning (the key feature)
+# 3. Adaptive tuning
 echo ""
-echo "🎯 Step 3: Adaptive tuning (balanced objective)..."
+echo "Step 3: Adaptive tuning (balanced objective)..."
 python -m cli generate \
   --schema-file examples/example_schema_samples.json \
   --target-rows 2000 \
@@ -41,5 +41,5 @@ python -m cli generate \
   --out demo_tuned.csv
 
 echo ""
-echo "✅ Demo complete! Check: demo_ref.csv, demo_initial.csv, demo_tuned.csv"
+echo "Done. Files written: demo_ref.csv, demo_initial.csv, demo_tuned.csv"
 

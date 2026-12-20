@@ -4,7 +4,7 @@
 # Needs a Gemini API key: run scripts/set_gemini_key.ps1 first
 if (-not $env:GEMINI_API_KEY) { throw "GEMINI_API_KEY is not set" }
 
-Write-Host "🚀 Generating data with LLM priors..." -ForegroundColor Cyan
+Write-Host "Generating data with LLM priors..." -ForegroundColor Cyan
 
 # Run generation
 python -m cli generate `
@@ -15,5 +15,5 @@ python -m cli generate `
   --seed test `
   --out test_output.csv
 
-Write-Host "`n✅ Done! Check test_output.csv" -ForegroundColor Green
+Write-Host "`nDone. Saved to test_output.csv" -ForegroundColor Green
 

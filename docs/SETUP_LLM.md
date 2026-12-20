@@ -1,74 +1,32 @@
-# LLM Setup Guide
+# Set up the model step
 
-## Setting Up Gemini API Key
+OpenSchema works without a language model. With one, it can suggest realistic distributions from your schema and description.
 
-### Option 1: Environment Variable (Recommended)
+## 1. Install the client
 
-**Windows (PowerShell):**
-```powershell
-$env:GEMINI_API_KEY="your-api-key"
+```bash
+pip install google-generativeai   # Gemini
+pip install openai                # only if you want to use OpenAI
 ```
 
-**Windows (Command Prompt):**
-```cmd
-set GEMINI_API_KEY=your-api-key
-```
+## 2. Get a key
 
-**Linux/Mac:**
+Create a Gemini key in [Google AI Studio](https://aistudio.google.com/app/apikey).
+
+## 3. Set it
+
+On Linux or macOS:
+
 ```bash
 export GEMINI_API_KEY="your-api-key"
 ```
 
-### Option 2: System Environment Variables
+On Windows, see [SETUP_GEMINI_KEY.md](SETUP_GEMINI_KEY.md). For OpenAI, set `OPENAI_API_KEY` instead.
 
-1. Open System Properties → Environment Variables
-2. Add new User variable:
-   - Name: `GEMINI_API_KEY`
-   - Value: Your API key
-
-### Option 3: In .env file (if using python-dotenv)
-
-Create a `.env` file in project root:
-```
-GEMINI_API_KEY=your-api-key
-```
-
-## Installing Dependencies
+## 4. Test it
 
 ```bash
-pip install google-generativeai  # For Gemini
-pip install openai  # For OpenAI (optional)
+python cli.py generate --schema-file examples/ecommerce_fraud_schema.json --target-rows 100 --use-llm-priors --llm-model gemini --seed test --out output.csv
 ```
 
-## Getting Your API Key
-
-1. Visit: https://makersuite.google.com/app/apikey
-2. Sign in with your Google account
-3. Create a new API key
-4. Copy and set it as environment variable
-
-## Testing the Setup
-
-```bash
-python -m cli generate \
-  --schema-file examples/ecommerce_fraud_schema.json \
-  --target-rows 100 \
-  --use-llm-priors \
-  --llm-model gemini \
-  --seed test
-```
-
-## Security Notes
-
-⚠️ **Important**: 
-- Never commit API keys to version control
-- Use environment variables, not hardcoded keys
-- Rotate keys if exposed
-- The `.env.example` file is for reference only (no real keys)
-
-## Troubleshooting
-
-- **ModuleNotFoundError**: Install `google-generativeai`
-- **API Key Error**: Check environment variable is set correctly
-- **Network Error**: Check internet connection and API quota
-
+If something goes wrong, see [LLM_TROUBLESHOOTING.md](LLM_TROUBLESHOOTING.md). Keep keys in environment variables and never commit them.

@@ -68,7 +68,7 @@ openschema/
 ## Package Structure
 
 ### `openschema/`
-Core package with modular components:
+The core package:
 
 - **generator/** - Data generation
   - `generator.py` - Main generator

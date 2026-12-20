@@ -1,69 +1,30 @@
-# Setting Gemini API Key in PowerShell
+# Set the Gemini key on Windows
 
-## Quick Setup (Current Session Only)
+## For one session
 
-Run this in your PowerShell session:
+In PowerShell, run the helper script. It asks for the key without showing it on screen:
+
+```powershell
+. .\scripts\set_gemini_key.ps1
+```
+
+Or set it yourself:
 
 ```powershell
 $env:GEMINI_API_KEY="your-api-key"
 ```
 
-Then run your command:
+## Permanently
+
+1. Search for "environment variables" in the Start menu and open **Edit the system environment variables**.
+2. Select **Environment Variables**, then **New** under your user variables.
+3. Name it `GEMINI_API_KEY` and paste the key as the value.
+4. Open a new terminal so it picks up the change.
+
+## Try it
 
 ```powershell
-python -m cli generate --schema-file examples/simple_test_schema.json --target-rows 100 --use-llm-priors --llm-model gemini --seed test
+python cli.py generate --schema-file examples/simple_test_schema.json --target-rows 100 --use-llm-priors --llm-model gemini --seed test --out output.csv
 ```
 
-## Permanent Setup (Recommended)
-
-### Option 1: System Environment Variables (Windows)
-
-1. Press `Win + X` → **System** → **Advanced system settings**
-2. Click **Environment Variables**
-3. Under **User variables**, click **New**
-4. Variable name: `GEMINI_API_KEY`
-5. Variable value: `your-api-key`
-6. Click **OK** on all dialogs
-7. **Restart your terminal/PowerShell** for changes to take effect
-
-### Option 2: PowerShell Profile (Persists Across Sessions)
-
-Add to your PowerShell profile:
-
-```powershell
-# Edit profile
-notepad $PROFILE
-
-# Add this line:
-$env:GEMINI_API_KEY="your-api-key"
-```
-
-## Verify API Key is Set
-
-```powershell
-echo $env:GEMINI_API_KEY
-```
-
-Should display your API key.
-
-## Test Command
-
-```powershell
-python -m cli generate `
-  --schema-file examples/simple_test_schema.json `
-  --target-rows 100 `
-  --use-llm-priors `
-  --llm-model gemini `
-  --seed test
-```
-
-## Security Note
-
-⚠️ **Never commit API keys to git!** Add to `.gitignore`:
-
-```
-.env
-*.key
-GEMINI_API_KEY
-```
-
+Keep the key out of Git. If you ever commit it by accident, revoke it and create a new one.
